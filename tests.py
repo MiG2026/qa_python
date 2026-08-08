@@ -51,7 +51,7 @@ class TestBooksCollector:
         collector = BooksCollector()
         collector.add_new_book('Полосатый рейс')
         collector.set_book_genre('Полосатый рейс', 'Комедии')
-        assert collector.get_books_genre('Полосатый рейс') == 'Комедии'
+        assert collector.get_book_genre('Полосатый рейс') == 'Комедии'
 
     
 
