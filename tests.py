@@ -38,11 +38,20 @@ class TestBooksCollector:
         collector.add_new_book(name)
         assert name not in collector.get_books_genre()
 
-    # тест на добавление дубликата книги
+    # тест на проверку невозможности добавления дубликата книги
     def test_add_new_book_duplicate(Self):
         collector = BooksCollector()
         collector.add_new_book('Башня ласточки')
         collector.set_book_genre('Башня ласточки', 'Фантастика')
         collector.add_new_book('Башня ласточки')
         assert len(collector.get_books_genre()) == 1
+
+    # тест на установку жанра книги
+    def test_set_book_genre(self):
+        collector = BooksCollector()
+        collector.add_new_book('Полосатый рейс')
+        collector.set_book_genre('Полосатый рейс', 'Комедии')
+        assert collector.get_books_genre('Полосатый рейс') == 'Комедии'
+
     
+
