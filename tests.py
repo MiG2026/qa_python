@@ -77,7 +77,25 @@ class TestBooksCollector:
         collector.add_new_book('Башня ласточки')
         collector.set_book_genre('Башня ласточки', 'Фантастика')
         books_list=collector.get_books_with_specific_genre('Комедии')
-        assert set(books_list) == {'12 стульев', 'Золотой телёнок'}
+        assert set(books_list) == ['12 стульев', 'Золотой телёнок']
+
+    # тест вывода текущего словаря (№8)
+    def test_get_books_genre(self):
+        collector = BooksCollector()
+        collector.add_new_book('12 стульев')
+        collector.set_book_genre('12 стульев', 'Комедии')
+        collector.add_new_book('Башня ласточки')
+        collector.set_book_genre('Башня ласточки', 'Фантастика')
+        assert collector.get_books_genre() == {'12 стульев': 'Комедии', 'Башня ласточки': 'Фантастика'}
+
+    # тест вывода книг, подходящих детям (№9)
+    def test_get_books_for_children(self):
+        collector = BooksCollector()
+        collector.add_new_book('12 стульев')
+        collector.set_book_genre('12 стульев', 'Комедии')
+        collector.add_new_book('Оно')
+        collector.set_book_genre('Оно', 'Ужасы')
+        assert collector.get_books_for_children() = ['12 стульев']
 
 
 
