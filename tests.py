@@ -49,9 +49,16 @@ class TestBooksCollector:
     # тест на установку жанра книги
     def test_set_book_genre(self):
         collector = BooksCollector()
-        collector.add_new_book('Полосатый рейс')
-        collector.set_book_genre('Полосатый рейс', 'Комедии')
-        assert collector.get_book_genre('Полосатый рейс') == 'Комедии'
+        collector.add_new_book('12 стульев')
+        collector.set_book_genre('12 стульев', 'Комедии')
+        assert collector.get_book_genre('12 стульев') == 'Комедии'
+
+    # тест на проверку невозможности установления жанра, отсутствующего в списке жанров
+    def test_set_book_invalid_genre(self):
+        collector = BooksCollector()
+        collector.add_new_book('Гамлет')
+        collector.set_book_genre('Гамлет', 'Трагедии')
+        assert collector.get_books_genre('Гамлет') == ''
 
     
 
