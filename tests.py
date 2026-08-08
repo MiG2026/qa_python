@@ -97,6 +97,19 @@ class TestBooksCollector:
         collector.set_book_genre('Оно', 'Ужасы')
         assert collector.get_books_for_children() == ['12 стульев']
 
+    # тест добавления книги в "Избранное" (№10)
+    def test_add_book_in_favorites(self):
+        collector = BooksCollector()
+        collector.add_new_book('12 стульев')
+        collector.set_book_genre('12 стульев', 'Комедии')
+        collector.add_book_in_favorites('12 стульев')
+        assert '12 стульев' in collector.get_list_of_favorites_books()
 
-
-
+    # тест невозможности повторного добавления книги в избранное (№11)
+    def test_add_book_in_favorites_dubl(self):
+        collector = BooksCollector()
+        collector.add_new_book('12 стульев')
+        collector.set_book_genre('12 стульев', 'Комедии')
+        collector.add_book_in_favorites('12 стульев')
+        collector.add_book_in_favorites('12 стульев')
+        assert len(collector.get_list_of_favorites_books()) == 1
