@@ -22,3 +22,26 @@ class TestBooksCollector:
 
     # напиши свои тесты ниже
     # чтобы тесты были независимыми в каждом из них создавай отдельный экземпляр класса BooksCollector()
+
+    # тест добавления книги с валидным названием (граничные значения - 1, 39 и 40 символов)
+    @pytest.mark.parametrize('name', ['Ы', 'Тридцать девять символов - это не шутка', 'Сорок символов - это уже совсем не шутка'])
+    def test_add_new_book_valid_name(self, name):
+        collector = BooksCollector()
+        collector.add_new_book(name)
+        assert name in collector.get_books_genre()
+
+    # тест добавление книги с невалидным названием (граничные значения - нет символов и 41 символ)
+    @pytest.mark.parametrize('name', ['', 'Название ровно из сорока одного символа!!'])
+    def test_add_new_book_invalid_name(self, name):
+        collector = BooksCollector()
+        collector.add_new_book(name)
+        assert name not in collector.get_books_genre()
+
+    # тест на добавление дубликата книги
+    def test_add_new_book_duplicate(Self):
+        collector = BooksCollector()
+        collector.add_new_book('Башня ласточки')
+        collector.set_book_genre('Башня ласточки', 'Фантастика')
+        collector.add_new_book('Башня ласточки')
+        assert len(collector.get_books_genre()) == 1
+    
