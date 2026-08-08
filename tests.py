@@ -95,7 +95,7 @@ class TestBooksCollector:
         collector.set_book_genre('12 стульев', 'Комедии')
         collector.add_new_book('Оно')
         collector.set_book_genre('Оно', 'Ужасы')
-        assert collector.get_books_for_children() = ['12 стульев']
+        assert collector.get_books_for_children() == ['12 стульев']
 
 
 
