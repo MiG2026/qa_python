@@ -77,7 +77,7 @@ class TestBooksCollector:
         collector.add_new_book('Башня ласточки')
         collector.set_book_genre('Башня ласточки', 'Фантастика')
         books_list=collector.get_books_with_specific_genre('Комедии')
-        assert set(books_list) == ['12 стульев', 'Золотой телёнок']
+        assert sorted(books_list) == ['12 стульев', 'Золотой телёнок']
 
     # тест вывода текущего словаря (№8)
     def test_get_books_genre(self):
