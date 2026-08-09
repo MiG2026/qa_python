@@ -31,14 +31,14 @@ class TestBooksCollector:
         collector.add_new_book(name)
         assert name in collector.get_books_genre()
 
-    # тест добавления книги с невалидным названием (граничные значения - нет символов и 41 символ) (№2)
+    # тест невозможности добавления книги с невалидным названием (граничные значения - нет символов и 41 символ) (№2)
     @pytest.mark.parametrize('name', ['', 'Название ровно из сорока одного символа!!'])
     def test_add_new_book_invalid_name(self, name):
         collector = BooksCollector()
         collector.add_new_book(name)
         assert name not in collector.get_books_genre()
 
-    # тест проверки невозможности добавления дубликата книги (№3)
+    # тест невозможности добавления дубликата книги (№3)
     def test_add_new_book_duplicate(Self):
         collector = BooksCollector()
         collector.add_new_book('Башня ласточки')
@@ -53,7 +53,7 @@ class TestBooksCollector:
         collector.set_book_genre('12 стульев', 'Комедии')
         assert collector.get_book_genre('12 стульев') == 'Комедии'
 
-    # тест на проверку невозможности установления жанра, отсутствующего в списке жанров (№5)
+    # тест невозможности установления жанра, отсутствующего в списке жанров (№5)
     def test_set_book_invalid_genre(self):
         collector = BooksCollector()
         collector.add_new_book('Гамлет')
@@ -79,7 +79,7 @@ class TestBooksCollector:
         books_list=collector.get_books_with_specific_genre('Комедии')
         assert sorted(books_list) == ['12 стульев', 'Золотой телёнок']
 
-    # тест вывода текущего словаря (№8)
+    # тест вывода текущего словаря books_genre (№8)
     def test_get_books_genre(self):
         collector = BooksCollector()
         collector.add_new_book('12 стульев')
